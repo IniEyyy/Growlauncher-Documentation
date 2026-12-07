@@ -96,9 +96,9 @@ Available hook events that can be intercepted:
     - None
 - **Example**:
     ```lua
-    AddHookCallback("OnPlayerJoin", "join_logger", function(player) 
-        log("Player joined: " .. player.name) 
-    end)
+    AddHookCallback(function(var, pkt)
+        log("Variant received")
+    end, "onvariant")
     ```
 
 ---
@@ -113,7 +113,7 @@ Available hook events that can be intercepted:
     - None
 - **Example**:
     ```lua
-    CallHookCallback("OnPlayerJoin", { name = "TestBot" })
+    CallHookCallback("onvariant", { v1 = "TestBot" })
     ```
 
 ---
@@ -127,5 +127,5 @@ Available hook events that can be intercepted:
     - None
 - **Example**:
     ```lua
-    RemoveHookCallback("OnPlayerJoin", "join_logger")
+    RemoveHookCallback("onvariant")
     ```

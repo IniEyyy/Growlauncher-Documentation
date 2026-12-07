@@ -2,7 +2,7 @@
 
 JSON builder functions for making custom module.
 
-`UserInterface` and its methods are Lua-layer helpers, not native globals. The launcher resolves the generated JSON into native UI items, and every item type used here exists in 7.0.38, including `display_list`. Call methods with `:` and an instance created by `UserInterface.new`.
+`UserInterface` and its methods are Lua-layer helpers, not native globals. The launcher resolves the generated JSON into native UI items. `display_list` is parsed in 7.0.38, but the Compose menu does not render it. Call methods with `:` and an instance created by `UserInterface.new`.
 
 When a display list changes, the launcher sends the value as JSON in the form `{"index":0,"selected":"..."}`.
 
@@ -73,3 +73,5 @@ end, "onvalue")
 
 applyHook()
 ```
+
+See [Item Types](/functions/module-functions#item-types) for slider, input, item picker, tile select, simple display, and the other native types.

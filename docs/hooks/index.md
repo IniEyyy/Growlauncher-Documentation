@@ -99,9 +99,9 @@ The headings below keep the camelCase form for readability.
 | `addHook`            | `func:function`, `name:string`, `noret?:boolean` | -      | Add event hook. (noret is deprecated rn.) | `addHook(onDraw,"ondraw")`                               |
 | `applyHook`          | -                                                | -      | Apply hooks.                              | `applyHook()`                                            |
 | `removeHook`         | `name:string`                                    | -      | Remove event hook.                        | `removeHook("ondraw")`                                   |
-| `AddHookCallback`    | `func:function`, `name:string`                   | -      | Low-level hook callback                   | `AddHookCallback("OnPlayerJoin", "join_logger", function(player) log("Player joined: " .. player.name) end)` |
-| `CallHookCallback`   | `name:string`, `...`                             | -      | Call a registered hook callback           | `CallHookCallback("OnPlayerJoin", { name = "TestBot" })`                                                     |
-| `RemoveHookCallback` | `name:string`                                    | -      | Remove a hook callback                    | `RemoveHookCallback("OnPlayerJoin", "join_logger")`                                                          |
+| `AddHookCallback`    | `func:function`, `name:string`                   | -      | Low-level hook callback                   | `AddHookCallback(function(var, pkt) log("Variant received") end, "onvariant")`                              |
+| `CallHookCallback`   | `name:string`, `...`                             | -      | Call a registered hook callback           | `CallHookCallback("onvariant", { v1 = "TestBot" })`                                                         |
+| `RemoveHookCallback` | `name:string`                                    | -      | Remove a hook callback                    | `RemoveHookCallback("onvariant")`                                                                           |
 
 ---
 
@@ -115,9 +115,9 @@ applyHook()
 -- Hook callback usage
 AddHookCallback(function(var, pkt)
     log("Variant received: " .. var.v1)
-end, "onVariant")
+end, "onvariant")
 
 -- Remove hooks
 removeHook("ondraw")
-RemoveHookCallback("onVariant")
+RemoveHookCallback("onvariant")
 ```
