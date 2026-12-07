@@ -91,6 +91,7 @@ Icons are Material Icons names. The launcher resolves each icon string reflectiv
     - None
 - **Note**:
     - Items use `text` as the label and `alias` as the value key. A toggle also accepts `default`, `description`, `icon`, and `autosave`. The `alias` is the name you pass to `editToggle` or `editValue` to flip it from Lua.
+    - A dropdown uses `type: "dropdown"`, a JSON-encoded array string in `value`, and a zero-based `default` index. It sends type `1` and the selected index to `onvalue`.
     - Icons follow the same Material Icons Rounded names as `addCategory`.
 - **Example**:
     ```lua
@@ -102,6 +103,17 @@ Icons are Material Icons names. The launcher resolves each icon string reflectiv
       "default": false
     }]], "IniEy")
     editToggle("ModFly", true)
+    ```
+- **Dropdown example**:
+    ```lua
+    addIntoModule([[{
+      "type": "dropdown",
+      "text": "Platform",
+      "alias": "platform",
+      "value": "[\"Android\", \"Windows\"]",
+      "default": 0,
+      "description": "Login platform"
+    }]], "IniEy")
     ```
 
 ---

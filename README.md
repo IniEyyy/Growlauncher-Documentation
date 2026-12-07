@@ -585,6 +585,25 @@ JSON builder functions for making custom module.
 
 `UserInterface` is a Lua-layer class, not a native global. Call its methods with `:` on an instance from `UserInterface.new`. Display list values are JSON in the form `{"index":0,"selected":"..."}`.
 
+### Dropdown Items
+
+There is no `UserInterface:addDropdown` helper. A dropdown is a native module item and must be added through `addIntoModule`. The `value` field is a JSON-encoded array string, `default` is the zero-based selected index, and a change is sent to `onvalue` as type `1` with that index.
+
+```lua
+addCategory("Tools", "Settings")
+
+addIntoModule([[
+{
+  "type": "dropdown",
+  "text": "Platform",
+  "alias": "platform",
+  "value": "[\"Android\", \"Windows\"]",
+  "default": 1,
+  "description": "Login platform"
+}
+]], "Tools")
+```
+
 ## UIManager Namespace
 
 | Function          | Params                           | Return      | Description                       |

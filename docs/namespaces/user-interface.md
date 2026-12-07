@@ -36,3 +36,40 @@ When a display list changes, the launcher sends the value as JSON in the form `{
 | `:generateJSON`        | -                                                  | `json:string` | Generate JSON for UI |
 | `:tableToJSON`         | `t:table`, `indent?:string`                        | `json:string` | Convert table to JSON string |
 | `:printJSON`           | -                                                  | - | Print JSON to console |
+
+## Dropdown Items
+
+`UserInterface` has no `addDropdown` helper. A dropdown is a native module item and must be added through `addIntoModule` with `type: "dropdown"`.
+
+| Field | Type | Description |
+| :- | :- | :- |
+| `text` | `string` | Label shown above the selector |
+| `alias` | `string?` | Value key used by `onvalue` and `editValue`. If empty, `text` is used |
+| `value` | `string` | JSON-encoded array of option labels |
+| `default` | `integer?` | Zero-based selected index, defaults to `0` |
+| `description` | `string?` | Supporting text |
+
+When the selection changes, `onvalue` receives type `1`, the `alias`, and the zero-based index as a number. If `default` is outside the option range, the selector shows `Select...` until the user picks a valid option.
+
+```lua
+addCategory("Tools", "Settings")
+
+addIntoModule([[
+{
+  "type": "dropdown",
+  "text": "Platform",
+  "alias": "platform",
+  "value": "[\"Android\", \"Windows\"]",
+  "default": 1,
+  "description": "Login platform"
+}
+]], "Tools")
+
+addHook(function(kind, name, value)
+  if kind == 1 and name == "platform" then
+    logToConsole("selected index: " .. value)
+  end
+end, "onvalue")
+
+applyHook()
+```
