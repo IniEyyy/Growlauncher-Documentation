@@ -661,6 +661,8 @@ The native layer stores and dispatches hook names in lowercase (`onvariant`, `on
 - `onDraw(deltaTime)` `deltaTime:number`
 - `onDialog(title,alias,isAccepted)` `title:string`, `alias:string`, `isAccepted:boolean`
 
+`onValue` type codes: `0` boolean (`toggle`, `toggle_button`, `button`), `1` integer (`slider`, `dropdown`, `input_int`, `simple_display`), `2` item name (`item_picker`), `3` JSON string (`autocollect`, `spammer_manager`), `5` string (`input_string`), `6` JSON string (`tile_select`), `7` JSON string (`display_list`). `module` (code `4`) opens its child items and does not call `onvalue`. The full payload table is in [Hooks & Callbacks](docs/functions/hooks-callbacks.md#onvalue-type-codes).
+
 ## Hook & Callbacks Functions
 
 | Function             | Params                                           | Return | Description                               | Example                                                  |

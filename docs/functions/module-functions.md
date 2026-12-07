@@ -134,7 +134,7 @@ Icons are Material Icons names. The launcher resolves each icon string reflectiv
 
 ## Item Types
 
-`addIntoModule` takes one JSON object per call. The `type` field selects the native item. Items that send a value use `alias` as the key, falling back to `text` when `alias` is empty.
+`addIntoModule` takes one JSON object per call. The `type` field selects the native item. Items that send a value use `alias` as the key, falling back to `text` when `alias` is empty. The integer codes delivered to `onvalue` are listed in [Hooks & Callbacks](/hooks/#type-codes).
 
 ### Shared Fields
 

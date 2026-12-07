@@ -40,6 +40,23 @@ Available hook events that can be intercepted:
   - `alias: string` - Dialog alias
   - `isAccepted: boolean` - Whether dialog was accepted
 
+### onValue type codes
+
+`onvalue` is called with the item code, the `alias` (falling back to `text`), and a type-specific value.
+
+| Code | Item types | `value` |
+| :- | :- | :- |
+| `0` | `toggle`, `toggle_button`, `button` | boolean; `button` always sends `false` |
+| `1` | `slider`, `dropdown`, `input_int`, `simple_display` | integer; `dropdown` and `simple_display` send a zero-based index |
+| `2` | `item_picker` | item name string |
+| `3` | `autocollect`, `spammer_manager` | JSON string for the built-in tools |
+| `4` | `module` | not sent; the item opens its child items |
+| `5` | `input_string` | string |
+| `6` | `tile_select` | JSON string with `list_active` and `sisi` |
+| `7` | `display_list` | JSON string; parsed but not rendered in 7.0.38 |
+
+`dialog` reports through `onDialog` instead. `tooltip`, `label`, `labelapp`, `body`, and `divider` do not call `onvalue`. Item fields are listed in [Module Functions](module-functions#item-types).
+
 ## Functions
 
 ---
